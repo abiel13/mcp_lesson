@@ -22,5 +22,25 @@ serveStdio(() => {
       };
     },
   );
+
+  server.registerResource(
+  "lesson-overview",
+  "lesson://mcp/overview",
+  {
+    title: "MCP lesson overview",
+    description: "A short explanation of this MCP project.",
+    mimeType: "text/plain"
+  },
+  async (uri) => ({
+    contents: [
+      {
+        uri: uri.href,
+        mimeType: "text/plain",
+        text: "This project teaches MCP one lesson  at a time."
+      }
+    ]
+  })
+);
+
   return server;
 });

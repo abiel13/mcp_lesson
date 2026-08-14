@@ -42,5 +42,27 @@ serveStdio(() => {
   })
 );
 
+  server.registerPrompt(
+    "review-lesson",
+    {
+      title: "Review a lesson",
+      description: "a focused prompt for reviewing an MCP lesson",
+      argsSchema: z.object({
+        topic: z.string(),
+      }),
+    },
+    ({ topic }) => ({
+      messages: [
+        {
+          role: "user" as const,
+          content: {
+            type: "text" as const,
+            text: `Explain ${topic} from first principles. Use a simple example.`,
+          },
+        },
+      ],
+    }),
+  );
+
   return server;
 });

@@ -23,6 +23,54 @@ serveStdio(() => {
     },
   );
 
+  server.registerTool("get-repository", {
+    description: "Get public repository information from GitHub",
+    inputSchema: z.object({
+      owner: z.string(),
+      repo: z.string(),
+    })},
+
+    async ({owner, repo}) => {
+         const response = await fetch(
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+        {
+          headers: {
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2026-03-10",
+            "User-Agent": "mcp-lesson",
+          },
+        },
+      );
+
+      if (!response.ok) {
+       return {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text: `GitHub returned ${response.status} for ${owner}/${repo}.`,
+            },
+          ],
+        };
+    }
+
+      const data = await response.json();
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Repository ${data.full_name} has ${data.stargazers_count} stars and ${data.forks_count} forks. `,
+          },
+        ],
+      };
+
+  }
+
+    
+    
+)
+
   server.registerResource(
   "lesson-overview",
   "lesson://mcp/overview",
